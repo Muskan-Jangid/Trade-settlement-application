@@ -1,0 +1,106 @@
+# ── Trade Settlement Platform — Kubernetes Manifest ───────────────────────────
+# Apply with:  kubectl apply -f k8s-deployment.yaml
+# Access with: kubectl get svc trade-settlement-svc  (look for NodePort)
+# --------------------------------------------------------------------------- #
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trade-settlement
+  namespace: default
+  labels:
+    app: trade-settlement
+    version: "1.0.0"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: trade-settlement
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0        # zero-downtime deploys
+  template:
+    metadata:
+      labels:
+        app: trade-settlement
+    spec:
+      # ── Security context ─────────────────────────────────────────────────
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+
+      containers:
+        - name: trade-settlement
+          image: trade-settlement:1.0.0   # replace with your registry path
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+          # ── Resource limits (request = reservation, limit = hard cap) ──
+          resources:
+            requests:
+              cpu: "250m"       # 0.25 vCPU guaranteed
+              memory: "256Mi"
+            limits:
+              cpu: "500m"       # 0.5 vCPU max
+              memory: "512Mi"
+
+          # ── Environment ──────────────────────────────────────────────────
+          env:
+            - name: JAVA_OPTS
+              value: "-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0"
+            - name: SPRING_PROFILES_ACTIVE
+              value: "default"
+
+          # ── Liveness probe (restarts container if app hangs) ──────────
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 30   # JVM + Spring context startup time
+            periodSeconds: 10
+            failureThreshold: 3
+            timeoutSeconds: 5
+
+          # ── Readiness probe (removes pod from LB while not ready) ─────
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            failureThreshold: 3
+            timeoutSeconds: 3
+
+          # ── Graceful shutdown ─────────────────────────────────────────
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 5"]   # drain in-flight requests
+
+      terminationGracePeriodSeconds: 30
+
+---
+# ── Service (NodePort exposes the API externally) ─────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: trade-settlement-svc
+  namespace: default
+  labels:
+    app: trade-settlement
+spec:
+  type: NodePort
+  selector:
+    app: trade-settlement
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80              # cluster-internal port
+      targetPort: 8080      # container port
+      nodePort: 30080       # external port on each node (30000–32767)
