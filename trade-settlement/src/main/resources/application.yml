@@ -22,6 +22,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+    defer-datasource-initialization: true  # delay data.sql until after DDL
 
   # ── Seed data ─────────────────────────────────────────────────────────────
   sql:

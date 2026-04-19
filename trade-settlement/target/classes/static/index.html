@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Settlement Platform - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #0dcaf0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 20px;
+        }
+
+        .btn {
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-lg {
+            padding: 20px 40px;
+            font-size: 1.1rem;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-box i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .feature-box p {
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        .account-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .account-summary h5 {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .account-balance {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header {
+                padding: 30px 0;
+                margin-bottom: 30px;
+            }
+
+            .btn-lg {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-graph-up-arrow" style="font-size: 2.5rem; margin-right: 15px;"></i>
+                <div>
+                    <h1>Trade Settlement Platform</h1>
+                    <p>Professional Trade Management and Settlement System</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Account Summary -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-3">
+                <div class="account-summary">
+                    <h5><i class="bi bi-wallet2"></i> Account ACC-001</h5>
+                    <div class="account-balance">$<span id="balance-001">100,000.00</span></div>
+                    <small class="text-muted">USD Account</small>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="account-summary">
+                    <h5><i class="bi bi-wallet2"></i> Account ACC-002</h5>
+                    <div class="account-balance">£<span id="balance-002">25,000.00</span></div>
+                    <small class="text-muted">GBP Account</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body feature-box">
+                        <i class="bi bi-plus-circle"></i>
+                        <h3>Create Trade</h3>
+                        <p>Create new trades and manage your portfolio efficiently</p>
+                        <a href="create-trade.html" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-plus"></i> Go to Create
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body feature-box">
+                        <i class="bi bi-table"></i>
+                        <h3>Manage Trades</h3>
+                        <p>View all trades, settle pending transactions, and track status</p>
+                        <a href="trades.html" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-table"></i> Go to Trades
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body feature-box">
+                        <i class="bi bi-bar-chart"></i>
+                        <h3>Statistics</h3>
+                        <p>View comprehensive trade statistics and analytics</p>
+                        <a href="statistics.html" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-bar-chart"></i> Go to Stats
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-info-circle"></i> About This Platform
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="bi bi-check2-circle" style="color: #667eea;"></i> Features</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check" style="color: #198754;"></i> Create and manage trades</li>
+                                    <li><i class="bi bi-check" style="color: #198754;"></i> Automated settlement process</li>
+                                    <li><i class="bi bi-check" style="color: #198754;"></i> Real-time account balances</li>
+                                    <li><i class="bi bi-check" style="color: #198754;"></i> Comprehensive statistics</li>
+                                    <li><i class="bi bi-check" style="color: #198754;"></i> Error handling for insufficient funds</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="bi bi-gear" style="color: #667eea;"></i> Technical Stack</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-arrow-right"></i> Spring Boot 3.x</li>
+                                    <li><i class="bi bi-arrow-right"></i> JPA/Hibernate ORM</li>
+                                    <li><i class="bi bi-arrow-right"></i> H2 In-Memory Database</li>
+                                    <li><i class="bi bi-arrow-right"></i> Bootstrap 5 UI</li>
+                                    <li><i class="bi bi-arrow-right"></i> RESTful API Architecture</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load account balances
+        async function loadBalances() {
+            try {
+                const response = await fetch('http://localhost:8080/api/trades');
+                // Balances are static in this app but can be updated with real API calls
+            } catch (error) {
+                console.log('Unable to load balances');
+            }
+        }
+
+        window.addEventListener('load', loadBalances);
+    </script>
+</body>
+</html>
+

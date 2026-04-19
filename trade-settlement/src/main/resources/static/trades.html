@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Trades - Trade Settlement Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #0dcaf0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .navigation {
+            margin-bottom: 30px;
+        }
+
+        .nav-link {
+            display: inline-block;
+            margin-right: 15px;
+            padding: 10px 20px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 20px;
+        }
+
+        .btn {
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #198754;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: #157347;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: #0dcaf0;
+            border: none;
+            color: #000;
+        }
+
+        .btn-info:hover {
+            background: #0cb5e0;
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .table {
+            font-size: 0.95rem;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f8f9ff;
+        }
+
+        .badge {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .badge-settled {
+            background-color: #198754;
+            color: white;
+        }
+
+        .badge-failed {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .spinner-container {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #dee2e6;
+        }
+
+        .status-badge {
+            font-size: 0.9rem;
+            padding: 6px 12px;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .detail-row {
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .alert-custom {
+            border-radius: 8px;
+            padding: 15px 20px;
+            border: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-link {
+                display: block;
+                margin-bottom: 10px;
+                text-align: center;
+            }
+
+            .table {
+                font-size: 0.85rem;
+            }
+
+            .btn-sm {
+                padding: 4px 8px;
+                font-size: 0.75rem;
+                margin: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-graph-up-arrow" style="font-size: 2.5rem; margin-right: 15px;"></i>
+                    <div>
+                        <h1>Trade Settlement Platform</h1>
+                        <p>Manage Trades</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="container">
+        <div class="navigation">
+            <a href="index.html" class="nav-link"><i class="bi bi-house-door"></i> Home</a>
+            <a href="create-trade.html" class="nav-link"><i class="bi bi-plus-circle"></i> Create Trade</a>
+            <a href="trades.html" class="nav-link active"><i class="bi bi-table"></i> Manage Trades</a>
+            <a href="statistics.html" class="nav-link"><i class="bi bi-bar-chart"></i> Statistics</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Trades List -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-table"></i> Trade Management</span>
+                        <button class="btn btn-light btn-sm" onclick="loadTrades()">
+                            <i class="bi bi-arrow-clockwise"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="spinner-container" id="loadingSpinner">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                        <div id="tradesTableContainer">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Symbol</th>
+                                        <th>Side</th>
+                                        <th>Qty</th>
+                                        <th>Price</th>
+                                        <th>Notional</th>
+                                        <th>Status</th>
+                                        <th>Account</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tradesBody">
+                                    <tr>
+                                        <td colspan="9" class="text-center text-muted py-4">
+                                            <i class="bi bi-inbox" style="font-size: 2rem; margin-right: 10px;"></i>
+                                            <br>No trades yet. <a href="create-trade.html">Create one to get started!</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Section -->
+        <div id="alertContainer"></div>
+    </div>
+
+    <!-- Trade Details Modal -->
+    <div class="modal fade" id="tradeDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-info-circle"></i> Trade Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="tradeDetailsBody">
+                    <!-- Trade details will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" id="settleTradeBtn" style="display: none;">
+                        <i class="bi bi-check-circle"></i> Settle Trade
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+        let currentTradeId = null;
+        const detailsModal = new bootstrap.Modal(document.getElementById('tradeDetailsModal'));
+
+        // Show alert
+        function showAlert(message, type = 'info') {
+            const alertHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show alert-custom" role="alert">
+                    ${type === 'success' ? '<i class="bi bi-check-circle"></i>' :
+                      type === 'danger' ? '<i class="bi bi-exclamation-circle"></i>' :
+                      type === 'warning' ? '<i class="bi bi-exclamation-triangle"></i>' :
+                      '<i class="bi bi-info-circle"></i>'}
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            const container = document.getElementById('alertContainer');
+            const div = document.createElement('div');
+            div.innerHTML = alertHTML;
+            container.appendChild(div);
+            setTimeout(() => div.remove(), 5000);
+        }
+
+        // Load all trades
+        async function loadTrades() {
+            document.getElementById('loadingSpinner').style.display = 'block';
+            try {
+                const response = await fetch(`${API_BASE}/trades`);
+                const trades = await response.json();
+
+                const tbody = document.getElementById('tradesBody');
+                tbody.innerHTML = '';
+
+                if (!trades || trades.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="9" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox" style="font-size: 2rem; margin-right: 10px;"></i>
+                                <br>No trades yet. <a href="create-trade.html">Create one to get started!</a>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                trades.forEach(trade => {
+                    const statusBadge = `<span class="badge status-badge badge-${trade.status.toLowerCase()}">${trade.status}</span>`;
+                    const settleBtn = trade.status === 'PENDING'
+                        ? `<button class="btn btn-sm btn-success" onclick="settleTrade(${trade.id})"><i class="bi bi-check"></i> Settle</button>`
+                        : '';
+
+                    const row = `
+                        <tr>
+                            <td><strong>#${trade.id}</strong></td>
+                            <td>${trade.symbol}</td>
+                            <td><strong>${trade.side}</strong></td>
+                            <td>${trade.quantity}</td>
+                            <td>$${parseFloat(trade.price).toFixed(4)}</td>
+                            <td>$${parseFloat(trade.notionalValue).toFixed(2)}</td>
+                            <td>${statusBadge}</td>
+                            <td>${trade.accountId}</td>
+                            <td>
+                                <button class="btn btn-sm btn-info" onclick="showTradeDetails(${trade.id})">
+                                    <i class="bi bi-eye"></i> Details
+                                </button>
+                                ${settleBtn}
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            } catch (error) {
+                showAlert('✗ Error loading trades: ' + error.message, 'danger');
+            } finally {
+                document.getElementById('loadingSpinner').style.display = 'none';
+            }
+        }
+
+        // Show trade details modal
+        async function showTradeDetails(id) {
+            currentTradeId = id;
+            try {
+                const response = await fetch(`${API_BASE}/trades/${id}`);
+                if (!response.ok) throw new Error('Trade not found');
+
+                const trade = await response.json();
+
+                const detailsHTML = `
+                    <div class="detail-row">
+                        <div class="detail-label">Trade ID:</div>
+                        <div class="detail-value">#${trade.id}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Stock Symbol:</div>
+                        <div class="detail-value">${trade.symbol}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Trade Side:</div>
+                        <div class="detail-value">
+                            <span class="badge ${trade.side === 'BUY' ? 'bg-info' : 'bg-warning'} text-dark">${trade.side}</span>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Quantity:</div>
+                        <div class="detail-value">${trade.quantity} shares</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Price per Share:</div>
+                        <div class="detail-value">$${parseFloat(trade.price).toFixed(4)}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Notional Value:</div>
+                        <div class="detail-value"><strong>$${parseFloat(trade.notionalValue).toFixed(2)}</strong></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Account:</div>
+                        <div class="detail-value">${trade.accountId}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Status:</div>
+                        <div class="detail-value">
+                            <span class="badge badge-${trade.status.toLowerCase()}">${trade.status}</span>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Created Date:</div>
+                        <div class="detail-value">${new Date(trade.createdDate).toLocaleString()}</div>
+                    </div>
+                    ${trade.settledDate ? `
+                    <div class="detail-row">
+                        <div class="detail-label">Settled Date:</div>
+                        <div class="detail-value">${new Date(trade.settledDate).toLocaleString()}</div>
+                    </div>
+                    ` : ''}
+                `;
+
+                document.getElementById('tradeDetailsBody').innerHTML = detailsHTML;
+
+                // Show/hide settle button based on status
+                const settleBtn = document.getElementById('settleTradeBtn');
+                if (trade.status === 'PENDING') {
+                    settleBtn.style.display = 'block';
+                } else {
+                    settleBtn.style.display = 'none';
+                }
+
+                detailsModal.show();
+            } catch (error) {
+                showAlert('✗ Error loading trade details: ' + error.message, 'danger');
+            }
+        }
+
+        // Settle Trade
+        async function settleTrade(id) {
+            if (!confirm('Are you sure you want to settle this trade?')) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/trades/${id}/settle`, { method: 'POST' });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Settlement failed');
+                }
+
+                showAlert(`✓ Trade #${id} settled successfully!`, 'success');
+                detailsModal.hide();
+                loadTrades();
+            } catch (error) {
+                showAlert('✗ Settlement error: ' + error.message, 'danger');
+            }
+        }
+
+        // Settle button in modal
+        document.getElementById('settleTradeBtn').addEventListener('click', () => {
+            settleTrade(currentTradeId);
+        });
+
+        // Load trades on page load
+        window.addEventListener('load', loadTrades);
+    </script>
+</body>
+</html>
+
